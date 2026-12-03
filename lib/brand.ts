@@ -8,7 +8,7 @@
 export const BRAND = {
   name: "Brightbox Efficiency Consultants",
   productName: "Brightbox Efficiency",
-  tagline: "Rooted in reliability. Driven by efficiency.",
+  tagline: "Independent engineering consultancy for business and home energy.",
   colors: {
     mossGreen: "#4A5D3A",   // primary — buttons, headers, nav
     warmGold: "#C9962B",    // accent — highlights, CTAs, key numbers
@@ -19,4 +19,5 @@ export const BRAND = {
     borderMuted: "#DCD5C2", // card borders / dividers
   },
   contactEmail: "paul@brightboxefficiency.com",
+  siteUrl: "https://brightboxefficiency.com",
 };
