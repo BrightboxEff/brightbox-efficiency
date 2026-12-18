@@ -6,6 +6,9 @@
 
 export const CONSULTATION_HOURLY_RATE_GBP = 90;
 
+export const MONITOR_MONTHLY_GBP = 29;
+export const MONITOR_STRIPE_PRICE_ID = process.env.MONITOR_STRIPE_PRICE_ID;
+
 /**
  * Energy survey pricing is tiered by the customer's self-reported annual
  * spend bracket (types/survey.ts SPEND_BRACKETS), mirroring Brightbox's

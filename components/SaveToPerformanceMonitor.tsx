@@ -62,8 +62,8 @@ export default function SaveToPerformanceMonitor({
       {saved ? (
         <p className="mt-4 rounded-md border border-moss/30 bg-moss/10 px-4 py-3 text-sm text-charcoal">
           Saved.{" "}
-          <Link href="/performance-monitor" className="font-medium text-moss underline underline-offset-2">
-            Go to your Performance Monitor dashboard →
+          <Link href="/monitor" className="font-medium text-moss underline underline-offset-2">
+            Go to your Solar Monitor dashboard →
           </Link>
         </p>
       ) : (
@@ -86,7 +86,7 @@ export default function SaveToPerformanceMonitor({
             disabled={loading}
             className="rounded-md bg-moss px-4 py-2.5 font-medium text-cream transition hover:bg-moss/90 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {loading ? "Saving…" : "Save to Performance Monitor"}
+            {loading ? "Saving…" : "Save to Solar Monitor"}
           </button>
         </form>
       )}

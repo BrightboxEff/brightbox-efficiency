@@ -41,6 +41,7 @@ const PUBLIC_PATHS = [
   "/api/survey/upload",
   "/api/quick-estimate",
   "/api/contact",
+  "/monitor/demo",
 ];
 const AUTH_ONLY_PATHS = [
   "/billing",

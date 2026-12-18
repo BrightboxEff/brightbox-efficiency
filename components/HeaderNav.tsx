@@ -9,6 +9,7 @@ const mobileNavLinkClasses = "block py-2.5 text-base font-medium text-charcoal/8
 
 const serviceLinks = [
   { href: "/calculator", label: "Solar Payback Calculator" },
+  { href: "/monitor/demo", label: "Solar Monitor" },
   { href: "/maintenance", label: "Maintenance Consultation" },
   { href: "/survey", label: "Energy Survey" },
   { href: "/tutoring", label: "Interview Tutoring" },
@@ -77,8 +78,8 @@ export default function HeaderNav({ hasUser }: { hasUser: boolean }) {
 
         {hasUser ? (
           <>
-            <Link href="/performance-monitor" className={navLinkClasses}>
-              Performance Monitor
+            <Link href="/monitor" className={navLinkClasses}>
+              Solar Monitor
             </Link>
             <Link href="/settings" className={navLinkClasses}>
               Settings
@@ -146,8 +147,8 @@ export default function HeaderNav({ hasUser }: { hasUser: boolean }) {
           <div className="mt-2 border-t border-border-muted pt-2">
             {hasUser ? (
               <>
-                <Link href="/performance-monitor" className={mobileNavLinkClasses} onClick={() => setOpen(false)}>
-                  Performance Monitor
+                <Link href="/monitor" className={mobileNavLinkClasses} onClick={() => setOpen(false)}>
+                  Solar Monitor
                 </Link>
                 <Link href="/settings" className={mobileNavLinkClasses} onClick={() => setOpen(false)}>
                   Settings
