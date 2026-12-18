@@ -9,7 +9,7 @@ const mobileNavLinkClasses = "block py-2.5 text-base font-medium text-charcoal/8
 
 const serviceLinks = [
   { href: "/calculator", label: "Solar Payback Calculator" },
-  { href: "/monitor/demo", label: "Solar Monitor" },
+  { href: "/monitor", label: "Solar Monitor" },
   { href: "/maintenance", label: "Maintenance Consultation" },
   { href: "/survey", label: "Energy Survey" },
   { href: "/tutoring", label: "Interview Tutoring" },

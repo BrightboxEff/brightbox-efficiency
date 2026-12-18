@@ -42,6 +42,7 @@ const PUBLIC_PATHS = [
   "/api/quick-estimate",
   "/api/contact",
   "/monitor/demo",
+  "/monitor",
 ];
 const AUTH_ONLY_PATHS = [
   "/billing",
@@ -51,8 +52,12 @@ const AUTH_ONLY_PATHS = [
   "/api/survey/send-report",
 ];
 
+const EXACT_PUBLIC_PATHS = ["/monitor"];
+
 function matchesPath(pathname: string, paths: string[]) {
-  return paths.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+  return paths.some((p) =>
+    EXACT_PUBLIC_PATHS.includes(p) ? pathname === p : pathname === p || pathname.startsWith(`${p}/`)
+  );
 }
 
 function hasActiveAccess(installer: { subscription_status: string; trial_start: string } | null) {

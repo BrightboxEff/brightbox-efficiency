@@ -3,7 +3,7 @@ import Link from "next/link";
 import { BRAND } from "@/lib/brand";
 import QuickEstimateWidget from "@/components/QuickEstimateWidget";
 import HeroCarousel from "@/components/HeroCarousel";
-import { CalculatorIcon, MaintenanceIcon, TutoringIcon, SurveyIcon } from "@/components/ServiceIcons";
+import { CalculatorIcon, MonitorIcon, MaintenanceIcon, TutoringIcon, SurveyIcon } from "@/components/ServiceIcons";
 
 const heroSlides = [
   { src: "/hero-rooftop.jpg", alt: "Commercial rooftop solar installation" },
@@ -19,6 +19,14 @@ const links = [
       "Postcode-based solar generation, savings, and payback modelling for installers and homeowners.",
     cta: "Log in to the full calculator",
     Icon: CalculatorIcon,
+  },
+  {
+    href: "/monitor",
+    title: "Solar Monitor",
+    description:
+      "Spot faults across your solar portfolio, see what they cost, and get the message to send your installer — built for landlords and property developers.",
+    cta: "Learn more",
+    Icon: MonitorIcon,
   },
   {
     href: "/maintenance",
@@ -104,7 +112,7 @@ export default function LandingPage() {
       </section>
 
       <section className="mt-12">
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {links.map((item) => (
             <Link
               key={item.href}
