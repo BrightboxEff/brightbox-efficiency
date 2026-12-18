@@ -105,19 +105,21 @@ function MonitorLanding() {
         <h2 className="text-lg font-semibold text-charcoal">How it works</h2>
         <ol className="mt-4 space-y-3 text-sm text-charcoal/80">
           <li>
-            <span className="font-medium text-charcoal">1. Export your data.</span>{" "}
-            Download daily kWh readings per circuit from your inverter portal (Huawei, SolarEdge,
-            Fronius, Solis, or any system that exports CSV).
+            <span className="font-medium text-charcoal">1. Share your data.</span>{" "}
+            Download your generation logs from your inverter portal (Huawei, SolarEdge,
+            Fronius, Solis, or similar) — or give us viewer access and we&apos;ll pull
+            the data on your behalf.
           </li>
           <li>
-            <span className="font-medium text-charcoal">2. Upload to the monitor.</span>{" "}
-            Paste the CSV into the monitor — it parses circuits, dates, and readings automatically.
+            <span className="font-medium text-charcoal">2. We set up your site.</span>{" "}
+            Your circuits, dates, and readings are loaded into the monitor. If you gave
+            us viewer access, we keep it up to date automatically.
           </li>
           <li>
             <span className="font-medium text-charcoal">3. See faults instantly.</span>{" "}
             The monitor compares every circuit against its peers on the same day. If one is
-            underperforming, it tells you what&apos;s likely wrong, what it&apos;s costing, and
-            what to tell your installer.
+            underperforming, you&apos;ll see what&apos;s likely wrong, what it&apos;s costing,
+            and get a ready-made message to send your installer.
           </li>
         </ol>
       </section>
