@@ -108,15 +108,13 @@ export async function sendSurveyTierInquiryEmail(input: {
   submitterEmail: string;
   businessName: string;
   tierName: string;
-  fromGbp: number;
 }): Promise<void> {
-  const { to, submitterEmail, businessName, tierName, fromGbp } = input;
+  const { to, submitterEmail, businessName, tierName } = input;
 
   const html = `
-    <h2>New ${tierName} availability request</h2>
+    <h2>New ${tierName} quotation request</h2>
     <p><strong>From:</strong> ${businessName} (${submitterEmail})</p>
-    <p>This falls into the <strong>${tierName}</strong> tier (from £${fromGbp.toLocaleString()}),
-    which isn't sold online — they're requesting availability for a custom-scoped engagement.
+    <p>This falls into the <strong>${tierName}</strong> tier.
     Reply to them directly to arrange a quote.</p>
   `;
 

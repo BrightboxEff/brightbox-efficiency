@@ -8,7 +8,7 @@ import {
   type IntensityLevel,
   type EquipmentItem,
 } from "@/types/survey";
-import { CONSULTATION_HOURLY_RATE_GBP, SURVEY_TIERS, type SurveyTierKey } from "@/lib/pricing";
+import { SURVEY_TIERS, type SurveyTierKey } from "@/lib/pricing";
 
 function emptyEquipmentItem(): EquipmentItem {
   return { name: "", quantity: 1, estimatedWattage: undefined, hoursPerDay: undefined };
@@ -44,8 +44,6 @@ export default function EnergySurveyForm() {
   const [largestConsumers, setLargestConsumers] = useState("");
   const [urgency, setUrgency] = useState(3);
   const [termsAccepted, setTermsAccepted] = useState(false);
-  const [wantsConsultation, setWantsConsultation] = useState(false);
-  const [consultationHours, setConsultationHours] = useState(1);
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -70,10 +68,6 @@ export default function EnergySurveyForm() {
   function removeEquipmentItem(index: number) {
     setEquipment((prev) => (prev.length === 1 ? prev : prev.filter((_, i) => i !== index)));
   }
-
-  const total = tier?.purchasable
-    ? (tier.feeGbp ?? 0) + (wantsConsultation ? consultationHours * CONSULTATION_HOURLY_RATE_GBP : 0)
-    : 0;
 
   const progressChecks = [
     firstName.trim().length > 0,
@@ -131,24 +125,17 @@ export default function EnergySurveyForm() {
           largestConsumers,
           urgency,
           termsAccepted,
-          consultationHours: tier.purchasable && wantsConsultation ? consultationHours : 0,
+          consultationHours: 0,
         }),
       });
       const data = await res.json();
       if (!res.ok) {
         throw new Error(data.error ?? "Something went wrong.");
       }
-      if (data.inquiry) {
-        setInquirySent(true);
-        setLoading(false);
-        return;
-      }
-      if (!data.url) {
-        throw new Error("Something went wrong.");
-      }
-      window.location.href = data.url;
+      setInquirySent(true);
     } catch (err: any) {
       setError(err?.message ?? "Something went wrong.");
+    } finally {
       setLoading(false);
     }
   }
@@ -158,9 +145,8 @@ export default function EnergySurveyForm() {
       <div className="rounded-lg border border-border-muted bg-white p-6 text-center shadow-sm">
         <h2 className="text-lg font-semibold text-charcoal">Request received</h2>
         <p className="mt-2 text-sm text-charcoal/70">
-          Thanks — the {tier?.name} tier is scoped individually, so we&apos;ve sent your details
-          to the Brightbox team. We&apos;ll be in touch by email shortly to discuss availability
-          and a quote for your site.
+          Thanks — we&apos;ve sent your details to the Brightbox team. We&apos;ll be in touch
+          by email shortly to discuss your survey and provide a quotation.
         </p>
       </div>
     );
@@ -168,9 +154,9 @@ export default function EnergySurveyForm() {
 
   return (
     <form onSubmit={handleSubmit} className="rounded-lg border border-border-muted bg-white p-6 shadow-sm">
-      <h2 className="text-lg font-semibold text-charcoal">Remote Intake Survey</h2>
+      <h2 className="text-lg font-semibold text-charcoal">Request a quotation</h2>
       <p className="mt-1 text-sm text-charcoal/70">
-        Please provide your details below to assist with your operational footprint assessment.
+        Tell us about your site and we&apos;ll get back to you with a quote.
       </p>
 
       <div className="mt-4">
@@ -222,7 +208,7 @@ export default function EnergySurveyForm() {
                 />
                 {b.label}
                 <span className="text-xs text-charcoal/50">
-                  — {bTier.name}, {bTier.purchasable ? `£${bTier.feeGbp}` : `from £${bTier.fromGbp?.toLocaleString()}`}
+                  — {bTier.name}
                 </span>
               </label>
             );
@@ -446,63 +432,6 @@ export default function EnergySurveyForm() {
         </label>
       </div>
 
-      {tier?.purchasable && (
-        <div className="mt-6 rounded-md border border-border-muted bg-white p-4">
-          <label className="flex items-start gap-2 text-sm font-medium text-charcoal">
-            <input
-              type="checkbox"
-              checked={wantsConsultation}
-              onChange={(e) => setWantsConsultation(e.target.checked)}
-              className="mt-0.5 accent-moss"
-            />
-            I&apos;d also like a follow-up consultation call (£{CONSULTATION_HOURLY_RATE_GBP}/hour)
-          </label>
-          {wantsConsultation && (
-            <div className="mt-3 flex items-center gap-3 pl-6">
-              <button
-                type="button"
-                onClick={() => setConsultationHours((h) => Math.max(1, h - 1))}
-                className="h-8 w-8 rounded-md border border-border-muted text-charcoal transition hover:border-moss"
-              >
-                −
-              </button>
-              <span className="text-sm text-charcoal">{consultationHours} hour{consultationHours === 1 ? "" : "s"}</span>
-              <button
-                type="button"
-                onClick={() => setConsultationHours((h) => Math.min(20, h + 1))}
-                className="h-8 w-8 rounded-md border border-border-muted text-charcoal transition hover:border-moss"
-              >
-                +
-              </button>
-            </div>
-          )}
-        </div>
-      )}
-
-      {tier?.purchasable && (
-        <div className="mt-6 rounded-md border border-border-muted bg-cream p-4">
-          <p className="text-xs font-medium uppercase tracking-wide text-charcoal/60">Total due</p>
-          <p className="mt-1 text-2xl font-semibold text-moss">£{total.toLocaleString()}</p>
-          <p className="mt-1 text-xs text-charcoal/50">
-            £{tier.feeGbp} survey fee
-            {wantsConsultation ? ` + ${consultationHours} × £${CONSULTATION_HOURLY_RATE_GBP} consultation` : ""}
-          </p>
-        </div>
-      )}
-
-      {tier && !tier.purchasable && (
-        <div className="mt-6 rounded-md border border-border-muted bg-cream p-4">
-          <p className="text-xs font-medium uppercase tracking-wide text-charcoal/60">
-            {tier.name} — from £{tier.fromGbp?.toLocaleString()}
-          </p>
-          <p className="mt-1 text-sm text-charcoal/70">
-            This tier is scoped individually to your site, so it isn&apos;t booked online. Submit
-            your details below and we&apos;ll follow up by email to arrange availability and a
-            quote — no payment is taken now.
-          </p>
-        </div>
-      )}
-
       {error && <p className="mt-4 text-sm text-red-700">{error}</p>}
 
       <button
@@ -511,14 +440,10 @@ export default function EnergySurveyForm() {
         className="mt-6 w-full rounded-md bg-gold px-4 py-2.5 font-medium text-charcoal transition hover:bg-gold/90 disabled:opacity-60 sm:w-auto"
       >
         {loading
-          ? tier?.purchasable
-            ? "Redirecting to payment…"
-            : "Sending request…"
+          ? "Sending request…"
           : !tier
             ? "Select your spend bracket to continue"
-            : tier.purchasable
-              ? `Continue to payment — £${total}`
-              : "Request availability"}
+            : "Request a quotation"}
       </button>
     </form>
   );

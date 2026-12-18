@@ -1,40 +1,18 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import Image from "next/image";
 import TutoringPurchaseForm from "@/components/TutoringPurchaseForm";
 
+export const metadata = {
+  title: "Interview Tutoring — Brightbox Efficiency",
+};
+
 export default function TutoringPage() {
-  const [status, setStatus] = useState<"success" | "cancelled" | null>(null);
-
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const purchase = params.get("purchase");
-    if (purchase === "success" || purchase === "cancelled") {
-      setStatus(purchase);
-      window.history.replaceState({}, "", window.location.pathname);
-    }
-  }, []);
-
   return (
     <div>
       <h1 className="text-2xl font-semibold text-charcoal">1:1 Engineering Interview Tutoring</h1>
       <p className="mt-2 max-w-2xl text-charcoal/70">
         One-to-one coaching for technical and engineering interviews — mock interviews, problem
-        walkthroughs, and targeted feedback with a Brightbox engineer. Book by the hour, no
-        minimum commitment.
+        walkthroughs, and targeted feedback with a Brightbox engineer.
       </p>
-
-      {status === "success" && (
-        <p className="mt-4 rounded-md border border-moss/30 bg-moss/10 px-4 py-3 text-sm text-charcoal">
-          Thanks — your booking is confirmed. We&apos;ll email you to arrange a time.
-        </p>
-      )}
-      {status === "cancelled" && (
-        <p className="mt-4 rounded-md border border-border-muted bg-cream px-4 py-3 text-sm text-charcoal/70">
-          Payment was cancelled — no charge was made.
-        </p>
-      )}
 
       <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div className="flex items-center gap-4 rounded-lg border border-border-muted bg-white p-5 shadow-sm">
