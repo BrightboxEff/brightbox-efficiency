@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import SolarFlowDiagram from "@/components/SolarFlowDiagram";
+import SolarDayExplorer from "@/components/SolarDayExplorer";
 
 export const metadata = {
   title: "How Solar Works — Brightbox Efficiency",
@@ -53,12 +53,12 @@ export default function HowSolarWorksPage() {
 
       <p className="mt-4 text-charcoal/80">
         Solar panels aren&apos;t complicated once you can see where the electricity actually goes.
-        Here&apos;s the whole journey, from sunlight to your bill, in one picture — then broken
-        down step by step below.
+        Drag through a day, or press play, to watch power move between your panels, home,
+        battery and the grid. The steps are broken down below.
       </p>
 
       <div className="mt-8">
-        <SolarFlowDiagram />
+        <SolarDayExplorer />
       </div>
 
       <h2 className="pt-10 text-xl font-semibold text-charcoal">The journey, step by step</h2>

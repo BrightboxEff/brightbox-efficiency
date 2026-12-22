@@ -55,30 +55,24 @@ export default function LandingPage() {
   return (
     <div>
       <section className="relative overflow-hidden rounded-2xl">
-        <div className="relative w-full py-14 sm:py-20">
+        <div className="relative w-full py-8 sm:py-12">
           <HeroCarousel slides={heroSlides} />
           <div className="absolute inset-0 bg-charcoal/55" />
           <div className="relative flex flex-col items-center justify-center px-6 text-center">
-            <Image
-              src="/brightbox-icon.png"
-              alt=""
-              width={237}
-              height={219}
-              priority
-              className="h-16 w-auto sm:h-20"
-            />
-            <h1 className="mt-4 text-3xl font-semibold text-cream sm:text-4xl">
+            <h1 className="text-3xl font-semibold text-cream sm:text-4xl">
               Brightbox Efficiency
             </h1>
             <p className="mt-3 max-w-xl text-cream/90">{BRAND.tagline}</p>
-            <p className="mt-3 max-w-xl text-sm text-cream/80">
-              Real numbers, not sales pitches. We&apos;re engineering specialists across renewable
-              energy and industrial maintenance — helping businesses and homeowners cut energy
-              waste and plan smarter, with independent advice and clever tools that show you the
-              numbers in minutes.
+            <p className="mt-2 max-w-xl text-sm text-cream/80">
+              Real numbers, not sales pitches: see what solar could do for your home or business
+              in minutes.
             </p>
 
-            <div className="mt-8 flex flex-col items-center gap-3">
+            <div className="mt-6 w-full">
+              <QuickEstimateWidget />
+            </div>
+
+            <div className="mt-6 flex flex-col items-center gap-3">
               <Link
                 href="/signup"
                 className="rounded-md bg-gold px-6 py-3 font-medium text-charcoal transition hover:bg-gold/90"
@@ -91,10 +85,6 @@ export default function LandingPage() {
               >
                 Or log in to the full calculator →
               </Link>
-            </div>
-
-            <div className="mt-8">
-              <QuickEstimateWidget />
             </div>
           </div>
         </div>

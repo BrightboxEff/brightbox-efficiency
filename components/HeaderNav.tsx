@@ -21,7 +21,7 @@ export default function HeaderNav({ hasUser }: { hasUser: boolean }) {
 
   return (
     <>
-      <nav className="hidden items-center gap-6 md:flex">
+      <nav className="hidden items-center gap-5 whitespace-nowrap lg:flex">
         <Link href="/" className={navLinkClasses}>
           Home
         </Link>
@@ -69,6 +69,9 @@ export default function HeaderNav({ hasUser }: { hasUser: boolean }) {
           )}
         </div>
 
+        <Link href="/how-solar-works" className={navLinkClasses}>
+          How Solar Works
+        </Link>
         <Link href="/about" className={navLinkClasses}>
           About Us
         </Link>
@@ -106,7 +109,7 @@ export default function HeaderNav({ hasUser }: { hasUser: boolean }) {
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? "Close menu" : "Open menu"}
         aria-expanded={open}
-        className="flex h-9 w-9 items-center justify-center rounded-md text-charcoal md:hidden"
+        className="flex h-9 w-9 items-center justify-center rounded-md text-charcoal lg:hidden"
       >
         {open ? (
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -123,7 +126,7 @@ export default function HeaderNav({ hasUser }: { hasUser: boolean }) {
       </button>
 
       {open && (
-        <div className="absolute inset-x-0 top-full z-20 max-h-[calc(100vh-4rem)] overflow-y-auto border-b border-border-muted bg-cream px-4 pb-4 shadow-sm md:hidden">
+        <div className="absolute inset-x-0 top-full z-20 max-h-[calc(100vh-4rem)] overflow-y-auto border-b border-border-muted bg-cream px-4 pb-4 shadow-sm lg:hidden">
           <Link href="/" className={mobileNavLinkClasses} onClick={() => setOpen(false)}>
             Home
           </Link>
@@ -136,6 +139,9 @@ export default function HeaderNav({ hasUser }: { hasUser: boolean }) {
           ))}
 
           <div className="mt-1 border-t border-border-muted pt-1">
+            <Link href="/how-solar-works" className={mobileNavLinkClasses} onClick={() => setOpen(false)}>
+              How Solar Works
+            </Link>
             <Link href="/about" className={mobileNavLinkClasses} onClick={() => setOpen(false)}>
               About Us
             </Link>
