@@ -14,7 +14,7 @@ import { createClient } from "@/lib/supabase/server";
 const CONSULTATION_PRICE_GBP = 40;
 
 export async function POST(req: NextRequest) {
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();

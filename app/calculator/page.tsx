@@ -5,7 +5,7 @@ import CalculatorClient from "@/components/CalculatorClient";
 import type { InstallerSettings } from "@/types";
 
 export default async function CalculatorPage() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();

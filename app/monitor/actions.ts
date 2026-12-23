@@ -9,7 +9,7 @@ export interface FormState { error?: string; done?: string }
 const text = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 
 async function requireUser() {
-  const db = createClient();
+  const db = await createClient();
   const { data } = await db.auth.getUser();
   if (!data.user) redirect("/login");
   return db;

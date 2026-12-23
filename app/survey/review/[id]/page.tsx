@@ -5,8 +5,9 @@ import SurveyReportReview from "@/components/SurveyReportReview";
 
 const BUCKET = "utility-bills";
 
-export default async function SurveyReviewPage({ params }: { params: { id: string } }) {
-  const supabase = createClient();
+export default async function SurveyReviewPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();

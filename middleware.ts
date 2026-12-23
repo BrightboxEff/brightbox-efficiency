@@ -34,6 +34,8 @@ const PUBLIC_PATHS = [
   "/terms",
   "/resources",
   "/how-solar-works",
+  "/robots.txt",
+  "/sitemap.xml",
   "/contact",
   "/api/stripe/webhook",
   "/api/tutoring-checkout",

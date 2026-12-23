@@ -9,8 +9,9 @@ export const metadata = {
   title: "Site — Solar Monitor — Brightbox Efficiency",
 };
 
-export default async function SitePage({ params }: { params: { id: string } }) {
-  const supabase = createClient();
+export default async function SitePage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();

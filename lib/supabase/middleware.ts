@@ -60,7 +60,7 @@ export async function updateSession(request: NextRequest) {
       // treating "no row" as "no access".
       const { data: created } = await supabase
         .from("installers")
-        .insert({ user_id: user.id, trial_start: new Date().toISOString() })
+        .insert({ user_id: user.id })
         .select("subscription_status, trial_start")
         .single();
       installer = created;

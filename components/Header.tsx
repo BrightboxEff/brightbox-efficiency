@@ -4,7 +4,7 @@ import BrandLockup from "@/components/BrandLockup";
 import HeaderNav from "@/components/HeaderNav";
 
 export default async function Header() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();

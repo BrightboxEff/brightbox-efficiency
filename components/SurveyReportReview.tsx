@@ -62,9 +62,11 @@ export default function SurveyReportReview({
       <div className="mt-4 grid grid-cols-1 gap-6 lg:grid-cols-2">
         <div>
           <p className="text-xs font-medium uppercase tracking-wide text-charcoal/60">Preview</p>
-          <div
-            className="mt-2 max-h-96 overflow-y-auto rounded-md border border-border-muted bg-cream p-4 text-sm text-charcoal"
-            dangerouslySetInnerHTML={{ __html: content }}
+          <iframe
+            title="Report preview"
+            sandbox=""
+            srcDoc={content}
+            className="mt-2 h-96 w-full rounded-md border border-border-muted bg-white"
           />
         </div>
       </div>

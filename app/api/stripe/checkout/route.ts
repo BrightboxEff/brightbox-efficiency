@@ -6,10 +6,10 @@
 
 import { NextResponse } from "next/server";
 import { stripe } from "@/lib/stripe";
-import { createClient } from "@/lib/supabase/server";
+import { createAdminClient, createClient } from "@/lib/supabase/server";
 
 export async function POST() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -32,7 +32,8 @@ export async function POST() {
       metadata: { user_id: user.id },
     });
     customerId = customer.id;
-    await supabase
+    // Billing columns are not writable with the user's own credentials.
+    await createAdminClient()
       .from("installers")
       .update({ stripe_customer_id: customerId })
       .eq("user_id", user.id);

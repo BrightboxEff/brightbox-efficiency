@@ -1,7 +1,8 @@
 import { createAdminClient } from "@/lib/supabase/server";
 import BillUploadForm from "@/components/BillUploadForm";
 
-export default async function UploadBillsPage({ params }: { params: { token: string } }) {
+export default async function UploadBillsPage(props: { params: Promise<{ token: string }> }) {
+  const params = await props.params;
   const supabase = createAdminClient();
   const { data: submission } = await supabase
     .from("energy_survey_submissions")

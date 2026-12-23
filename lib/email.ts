@@ -55,16 +55,16 @@ export async function sendConsultationRequestEmail(input: ConsultationEmailInput
 
   const html = `
     <h2>New paid consultation request</h2>
-    <p><strong>From:</strong> ${installerCompanyName} (${installerEmail})</p>
-    ${projectName ? `<p><strong>Project:</strong> ${projectName}</p>` : ""}
-    <p><strong>Address:</strong> ${addressLine || postcode}</p>
+    <p><strong>From:</strong> ${escapeHtml(installerCompanyName)} (${escapeHtml(installerEmail)})</p>
+    ${projectName ? `<p><strong>Project:</strong> ${escapeHtml(projectName)}</p>` : ""}
+    <p><strong>Address:</strong> ${escapeHtml(addressLine || postcode)}</p>
     <h3>Calculation summary</h3>
     <ul>
-      <li>System size: ${summary.systemSizeKwp} kWp</li>
-      <li>System cost: £${summary.systemCostGbp.toLocaleString()}</li>
-      <li>Annual generation: ${summary.annualGenerationKwh.toLocaleString()} kWh</li>
-      <li>Total annual benefit: £${summary.totalAnnualBenefitGbp.toLocaleString()}</li>
-      <li>Payback period: ${Number.isFinite(summary.paybackYears) ? `${summary.paybackYears} yrs` : "N/A"}</li>
+      <li>System size: ${Number(summary.systemSizeKwp)} kWp</li>
+      <li>System cost: £${Number(summary.systemCostGbp).toLocaleString()}</li>
+      <li>Annual generation: ${Number(summary.annualGenerationKwh).toLocaleString()} kWh</li>
+      <li>Total annual benefit: £${Number(summary.totalAnnualBenefitGbp).toLocaleString()}</li>
+      <li>Payback period: ${Number.isFinite(summary.paybackYears) ? `${Number(summary.paybackYears)} yrs` : "N/A"}</li>
     </ul>
     <p>Payment of £40 has been received — please schedule the 1-hour consultation call.</p>
   `;
@@ -89,7 +89,7 @@ export async function sendTutoringPurchaseEmail(input: TutoringPurchaseEmailInpu
 
   const html = `
     <h2>New tutoring booking</h2>
-    <p><strong>From:</strong> ${buyerEmail}</p>
+    <p><strong>From:</strong> ${escapeHtml(buyerEmail)}</p>
     <p><strong>Hours booked:</strong> ${hours}</p>
     <p><strong>Amount paid:</strong> £${totalGbp.toLocaleString()}</p>
     <p>Please reach out to arrange a time.</p>
@@ -112,9 +112,9 @@ export async function sendSurveyTierInquiryEmail(input: {
   const { to, submitterEmail, businessName, tierName } = input;
 
   const html = `
-    <h2>New ${tierName} quotation request</h2>
-    <p><strong>From:</strong> ${businessName} (${submitterEmail})</p>
-    <p>This falls into the <strong>${tierName}</strong> tier.
+    <h2>New ${escapeHtml(tierName)} quotation request</h2>
+    <p><strong>From:</strong> ${escapeHtml(businessName)} (${escapeHtml(submitterEmail)})</p>
+    <p>This falls into the <strong>${escapeHtml(tierName)}</strong> tier.
     Reply to them directly to arrange a quote.</p>
   `;
 
@@ -134,8 +134,8 @@ export async function sendSurveyTierInquiryConfirmationEmail(input: {
   const { to, firstName, tierName } = input;
 
   const html = `
-    <p>Hi ${firstName},</p>
-    <p>Thanks for your interest in the <strong>${tierName}</strong> energy efficiency
+    <p>Hi ${escapeHtml(firstName)},</p>
+    <p>Thanks for your interest in the <strong>${escapeHtml(tierName)}</strong> energy efficiency
     assessment. This is a custom-scoped engagement, so it isn't booked online — we've received
     your details and a member of the Brightbox team will be in touch by email shortly to discuss
     availability and confirm a quote for your site.</p>
@@ -152,7 +152,7 @@ export async function sendSurveyBillRequestEmail(input: {
   const { to, firstName, uploadUrl } = input;
 
   const html = `
-    <p>Hi ${firstName},</p>
+    <p>Hi ${escapeHtml(firstName)},</p>
     <p>Thanks for your payment — your energy efficiency survey is confirmed.</p>
     <p>To get started, please share your utility bills from the <strong>last 12 months</strong>
     using the secure link below. These are stored privately and only used to prepare your report.</p>
@@ -173,7 +173,7 @@ export async function sendSurveyPaidNotificationEmail(input: {
 
   const html = `
     <h2>New paid energy efficiency survey</h2>
-    <p><strong>From:</strong> ${businessName} (${submitterEmail})</p>
+    <p><strong>From:</strong> ${escapeHtml(businessName)} (${escapeHtml(submitterEmail)})</p>
     ${consultationHours > 0 ? `<p><strong>Add-on:</strong> ${consultationHours} consultation hour(s)</p>` : ""}
     <p>They've been emailed a secure link to upload their utility bills. You'll get another
     email once a draft report is ready to review.</p>
@@ -196,7 +196,7 @@ export async function sendSurveyReportReadyEmail(input: {
 
   const html = `
     <h2>Draft report ready for review</h2>
-    <p><strong>${businessName}</strong>'s energy-saving report has been drafted from their
+    <p><strong>${escapeHtml(businessName)}</strong>'s energy-saving report has been drafted from their
     uploaded utility bills and is ready for your review before it's sent.</p>
     <p><a href="${reviewUrl}">${reviewUrl}</a></p>
   `;
@@ -212,7 +212,7 @@ export async function sendSurveyFinalReportEmail(input: {
   const { to, firstName, reportHtml } = input;
 
   const html = `
-    <p>Hi ${firstName},</p>
+    <p>Hi ${escapeHtml(firstName)},</p>
     <p>Here's your energy efficiency report, prepared from your submitted utility bills.</p>
     <hr />
     ${reportHtml}
@@ -222,7 +222,7 @@ export async function sendSurveyFinalReportEmail(input: {
 }
 
 function escapeHtml(value: string): string {
-  return value
+  return String(value)
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")

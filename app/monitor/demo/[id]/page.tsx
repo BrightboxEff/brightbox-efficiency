@@ -7,7 +7,8 @@ export const metadata = {
   title: "Demo Site — Solar Monitor — Brightbox Efficiency",
 };
 
-export default function DemoSitePage({ params }: { params: { id: string } }) {
+export default async function DemoSitePage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const site = SAMPLE_SITES.find((s) => s.id === params.id);
   if (!site) notFound();
 

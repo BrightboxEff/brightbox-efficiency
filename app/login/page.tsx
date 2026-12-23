@@ -28,7 +28,7 @@ export default function LoginPage() {
     }
 
     const next = new URLSearchParams(window.location.search).get("next");
-    window.location.href = next && next.startsWith("/") ? next : "/calculator";
+    window.location.href = next && /^\/(?![\/\\])/.test(next) ? next : "/calculator";
   }
 
   return (

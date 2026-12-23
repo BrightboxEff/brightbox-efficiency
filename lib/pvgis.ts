@@ -46,15 +46,16 @@ export async function fetchSolarGeneration(
 
   const url = `https://re.jrc.ec.europa.eu/api/v5_2/PVcalc?${params.toString()}`;
 
-  const res = await fetch(url);
+  // During an outage PVGIS redirects to an HTML notice page (with a 200), so a
+  // non-JSON reply has to be handled as well as a failed request.
+  const res = await fetch(url).catch(() => null);
+  const data = res?.ok ? await res.json().catch(() => null) : null;
 
-  if (!res.ok) {
+  if (!data) {
     throw new Error(
-      "PVGIS solar data lookup failed. The location may be outside PVGIS coverage (e.g. some UK offshore islands), or the service may be temporarily unavailable."
+      "We couldn't get solar data for this location. The EU service that supplies it may be temporarily unavailable, so please try again later."
     );
   }
-
-  const data = await res.json();
 
   const monthly = data?.outputs?.monthly?.fixed;
   const totals = data?.outputs?.totals?.fixed;

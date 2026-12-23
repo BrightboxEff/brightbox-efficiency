@@ -11,7 +11,7 @@ import { sendSurveyFinalReportEmail } from "@/lib/email";
 import { BRAND } from "@/lib/brand";
 
 export async function POST(req: NextRequest) {
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();

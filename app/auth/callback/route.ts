@@ -12,14 +12,13 @@ export async function GET(request: NextRequest) {
   const code = searchParams.get("code");
 
   if (code) {
-    const supabase = createClient();
+    const supabase = await createClient();
     const { data } = await supabase.auth.exchangeCodeForSession(code);
 
     if (data.user) {
       await supabase.from("installers").upsert(
         {
-          user_id: data.user.id,
-          trial_start: new Date().toISOString(),
+          user_id: data.user.id
         },
         { onConflict: "user_id", ignoreDuplicates: true }
       );

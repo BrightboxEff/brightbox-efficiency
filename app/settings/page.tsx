@@ -5,7 +5,7 @@ import SettingsForm from "@/components/SettingsForm";
 import type { InstallerSettings } from "@/types";
 
 export default async function SettingsPage() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();

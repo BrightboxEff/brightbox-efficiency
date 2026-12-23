@@ -39,7 +39,6 @@ export default function SignupPage() {
         {
           user_id: data.user.id,
           company_name: companyName,
-          trial_start: new Date().toISOString(),
         },
         { onConflict: "user_id", ignoreDuplicates: true }
       );

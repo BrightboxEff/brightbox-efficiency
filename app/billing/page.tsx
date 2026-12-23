@@ -4,7 +4,7 @@ import BillingActions from "@/components/BillingActions";
 import { TRIAL_LENGTH_DAYS } from "@/lib/trial";
 
 export default async function BillingPage() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();

@@ -21,7 +21,7 @@ export async function POST(req: NextRequest) {
   try {
     const { postcode } = await req.json();
 
-    if (!postcode) {
+    if (typeof postcode !== "string" || !postcode || postcode.length > 10) {
       return NextResponse.json({ error: "Enter a postcode." }, { status: 400 });
     }
 

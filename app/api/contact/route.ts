@@ -8,15 +8,15 @@ import { BRAND } from "@/lib/brand";
 import { sendContactFormEmail } from "@/lib/email";
 
 export async function POST(req: NextRequest) {
-  const { name, email, message } = await req.json();
+  const { name, email, message } = await req.json().catch(() => ({}));
 
-  if (!name || !email || !email.includes("@") || !message) {
+  if ([name, email, message].some((v) => typeof v !== "string" || !v) || !email.includes("@")) {
     return NextResponse.json(
       { error: "Please fill in your name, a valid email, and a message." },
       { status: 400 }
     );
   }
-  if (message.length > 5000) {
+  if (message.length > 5000 || name.length > 200 || email.length > 320) {
     return NextResponse.json({ error: "Message is too long." }, { status: 400 });
   }
 

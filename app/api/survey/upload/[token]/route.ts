@@ -17,7 +17,8 @@ const MAX_FILES = 12;
 const MAX_FILE_SIZE_BYTES = 15 * 1024 * 1024; // 15MB
 const ALLOWED_TYPES = ["application/pdf", "image/png", "image/jpeg"];
 
-export async function POST(req: NextRequest, { params }: { params: { token: string } }) {
+export async function POST(req: NextRequest, props: { params: Promise<{ token: string }> }) {
+  const params = await props.params;
   const supabase = createAdminClient();
 
   const { data: submission } = await supabase
@@ -57,7 +58,7 @@ export async function POST(req: NextRequest, { params }: { params: { token: stri
 
   const paths: string[] = [];
   for (const [i, file] of files.entries()) {
-    const path = `${submission.id}/${Date.now()}-${i}-${file.name}`;
+    const path = `${submission.id}/${Date.now()}-${i}-${file.name.replace(/[^\w.-]+/g, "_")}`;
     const { error: uploadError } = await supabase.storage.from(BUCKET).upload(path, file, {
       contentType: file.type,
     });
