@@ -159,6 +159,12 @@ export default function CalculatorClient({ installer }: CalculatorClientProps) {
 
       {result && (
         <>
+          {result.solar.estimated && (
+            <p className="mt-6 rounded-md border border-gold bg-gold/10 px-4 py-3 text-sm text-charcoal">
+              Live solar data is unavailable, so these figures use typical regional values. Re-run
+              later before quoting a customer.
+            </p>
+          )}
           <ResultsPanel result={result} projectName={projectName} addressLine={addressLine} />
           <GenerationChart monthlyGenerationKwh={result.solar.monthlyGenerationKwh} />
           {breakeven && <BreakevenChart series={breakeven} />}
@@ -187,13 +193,14 @@ export default function CalculatorClient({ installer }: CalculatorClientProps) {
             result={result}
           />
 
-          <SaveToPerformanceMonitor
+          {/* A rough baseline would make later performance alerts wrong. */}
+          {!result.solar.estimated && <SaveToPerformanceMonitor
             postcode={result.location.postcode}
             addressLine={addressLine}
             projectName={projectName}
             systemSizeKwp={systemSizeKwp}
             monthlyBaselineKwh={result.solar.monthlyGenerationKwh}
-          />
+          />}
         </>
       )}
     </div>

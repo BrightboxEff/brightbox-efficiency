@@ -36,6 +36,7 @@ export interface CalculateResponse {
   };
   solar: {
     annualGenerationKwh: number;
+    estimated: boolean;
     monthlyGenerationKwh: number[];
   };
   payback: {

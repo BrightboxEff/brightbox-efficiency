@@ -71,6 +71,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({
       location,
       solar: {
+        estimated: solar.estimated,
         annualGenerationKwh: Math.round(solar.annualGenerationKwh),
         monthlyGenerationKwh: solar.monthlyGenerationKwh.map((v) =>
           Math.round(v)

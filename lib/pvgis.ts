@@ -5,6 +5,8 @@
  * Docs: https://re.jrc.ec.europa.eu/pvg_tools/en/
  */
 
+import { estimateSolarGeneration } from "@/lib/solarFallback";
+
 export interface PvgisInput {
   latitude: number;
   longitude: number;
@@ -18,6 +20,7 @@ export interface PvgisResult {
   annualGenerationKwh: number;
   monthlyGenerationKwh: number[]; // Jan -> Dec
   raw: unknown;
+  estimated: boolean; // true when PVGIS was unreachable
 }
 
 export async function fetchSolarGeneration(
@@ -47,14 +50,17 @@ export async function fetchSolarGeneration(
   const url = `https://re.jrc.ec.europa.eu/api/v5_2/PVcalc?${params.toString()}`;
 
   // During an outage PVGIS redirects to an HTML notice page (with a 200), so a
-  // non-JSON reply has to be handled as well as a failed request.
-  const res = await fetch(url).catch(() => null);
+  // non-JSON reply has to be handled as well as a failed or slow request.
+  const res = await fetch(url, { signal: AbortSignal.timeout(8000) }).catch(() => null);
   const data = res?.ok ? await res.json().catch(() => null) : null;
 
   if (!data) {
-    throw new Error(
-      "We couldn't get solar data for this location. The EU service that supplies it may be temporarily unavailable, so please try again later."
-    );
+    console.warn("PVGIS unavailable, using regional estimate");
+    return {
+      ...estimateSolarGeneration(latitude, systemSizeKwp, tiltDegrees, azimuthDegrees, systemLossPercent),
+      estimated: true,
+      raw: null,
+    };
   }
 
   const monthly = data?.outputs?.monthly?.fixed;
@@ -71,6 +77,7 @@ export async function fetchSolarGeneration(
   return {
     annualGenerationKwh: totals.E_y, // E_y = yearly energy output (kWh)
     monthlyGenerationKwh,
+    estimated: false,
     raw: data,
   };
 }

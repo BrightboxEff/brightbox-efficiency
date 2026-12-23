@@ -9,11 +9,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
 import { BRAND } from "@/lib/brand";
+import { rateLimit } from "@/lib/rateLimit";
 import { SURVEY_TIERS, type SurveyTierKey } from "@/lib/pricing";
 import { sendSurveyTierInquiryEmail, sendSurveyTierInquiryConfirmationEmail } from "@/lib/email";
 import type { EnergySurveyFormValues } from "@/types/survey";
 
 export async function POST(req: NextRequest) {
+  const limited = rateLimit(req, "survey", 5);
+  if (limited) return limited;
+
   const body: EnergySurveyFormValues = await req.json();
 
   const {

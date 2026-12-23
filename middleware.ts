@@ -26,6 +26,8 @@ const PUBLIC_PATHS = [
   "/",
   "/login",
   "/signup",
+  "/forgot-password",
+  "/reset-password",
   "/auth/callback",
   "/maintenance",
   "/tutoring",
@@ -56,10 +58,21 @@ const AUTH_ONLY_PATHS = [
 
 const EXACT_PUBLIC_PATHS = ["/monitor"];
 
+// Sections that need a login unless listed as public above. Anything outside
+// them falls through, so mistyped addresses get a 404. Add any new private
+// top-level page here.
+const PRIVATE_SECTIONS = ["/api", "/billing", "/calculator", "/monitor", "/settings", "/survey"];
+
 function matchesPath(pathname: string, paths: string[]) {
   return paths.some((p) =>
     EXACT_PUBLIC_PATHS.includes(p) ? pathname === p : pathname === p || pathname.startsWith(`${p}/`)
   );
+}
+
+// Always prefix matching: EXACT_PUBLIC_PATHS must not narrow what is private.
+function inPrivateSection(pathname: string) {
+  const path = pathname.toLowerCase();
+  return PRIVATE_SECTIONS.some((p) => path === p || path.startsWith(`${p}/`));
 }
 
 function hasActiveAccess(installer: { subscription_status: string; trial_start: string } | null) {
@@ -81,6 +94,10 @@ export async function middleware(request: NextRequest) {
   const isAuthOnly = matchesPath(pathname, AUTH_ONLY_PATHS);
 
   if (!isAuthOnly && matchesPath(pathname, PUBLIC_PATHS)) {
+    return NextResponse.next();
+  }
+
+  if (!isAuthOnly && !inPrivateSection(pathname)) {
     return NextResponse.next();
   }
 

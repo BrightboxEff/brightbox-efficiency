@@ -6,6 +6,7 @@ import InfoTooltip from "@/components/InfoTooltip";
 
 interface QuickEstimateResult {
   region: string;
+  estimated: boolean;
   annualGenerationKwh: number;
   totalAnnualBenefitGbp: number;
   paybackYears: number | null;
@@ -97,6 +98,11 @@ export default function QuickEstimateWidget() {
               </p>
             </div>
           </div>
+          {result.estimated && (
+            <p className="mt-2 text-[11px] text-charcoal/60">
+              Based on typical regional figures: live solar data is unavailable right now.
+            </p>
+          )}
           <Link
             href="/signup"
             className="mt-3 block rounded-md bg-moss px-3 py-2 text-center text-sm font-medium text-cream transition hover:bg-moss/90"

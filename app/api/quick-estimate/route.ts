@@ -11,6 +11,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { lookupPostcode } from "@/lib/postcode";
 import { fetchSolarGeneration } from "@/lib/pvgis";
 import { calculatePayback } from "@/lib/calculations";
+import { rateLimit } from "@/lib/rateLimit";
 
 const TYPICAL_SYSTEM_SIZE_KWP = 4;
 const TYPICAL_TILT_DEGREES = 35;
@@ -18,6 +19,9 @@ const TYPICAL_AZIMUTH_DEGREES = 0;
 const TYPICAL_SYSTEM_COST_GBP = 6500;
 
 export async function POST(req: NextRequest) {
+  const limited = rateLimit(req, "estimate", 20);
+  if (limited) return limited;
+
   try {
     const { postcode } = await req.json();
 
@@ -42,6 +46,7 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({
       region: location.region,
+      estimated: solar.estimated,
       annualGenerationKwh: Math.round(solar.annualGenerationKwh),
       totalAnnualBenefitGbp: Math.round(payback.totalAnnualBenefitGbp),
       paybackYears: Number.isFinite(payback.paybackYears)

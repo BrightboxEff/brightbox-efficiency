@@ -5,9 +5,13 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { BRAND } from "@/lib/brand";
+import { rateLimit } from "@/lib/rateLimit";
 import { sendContactFormEmail } from "@/lib/email";
 
 export async function POST(req: NextRequest) {
+  const limited = rateLimit(req, "contact", 5);
+  if (limited) return limited;
+
   const { name, email, message } = await req.json().catch(() => ({}));
 
   if ([name, email, message].some((v) => typeof v !== "string" || !v) || !email.includes("@")) {

@@ -127,6 +127,11 @@ export default function PdfDocument({
         </Text>
 
         <Text style={styles.sectionTitle}>Summary</Text>
+        {solar.estimated && (
+          <Text style={styles.subtitle}>
+            Indicative only: based on typical regional solar figures, not site-specific data.
+          </Text>
+        )}
         <View style={styles.grid}>
           <View style={styles.statBox}>
             <Text style={styles.statLabel}>Payback period</Text>
